@@ -8,8 +8,8 @@ from sklearn.model_selection import RandomizedSearchCV, cross_val_score
 
 from PCA_Exp import pca_anomalies_detection
 
-RANDOM = 90
-COMPOSE, PERCENTILE = 0.95, 94.5
+RANDOM = 40
+COMPOSE, PERCENTILE = 0.95, 98.5
 
 #Carga de dataset y detección de anomalias
 df = pd.read_csv('concrete/concrete_data.csv')
@@ -39,7 +39,7 @@ dt.fit(X_train, y_train)
 
 #Guardar modelo
 
-joblib.dump(dt,'concrete/models/DecisionTree95_5.joblib')
+joblib.dump(dt,'concrete/models/DecisionTree95_1.joblib')
 
 #Predicciones
 from sklearn.metrics import r2_score, root_mean_squared_error, mean_absolute_error

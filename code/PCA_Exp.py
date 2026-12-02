@@ -5,7 +5,6 @@ from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 
-
 def detectar_anomalias(X_train, compose, percentile):
     scaler = StandardScaler().fit(X_train)
     Z_train = scaler.transform(X_train)
@@ -50,5 +49,5 @@ def pca_anomalies_detection(df, compose, percentile):
 
     X_train_limpio = X_train[mask_ok].copy()
     y_train_limpio = y_train[mask_ok].copy()
-
+    
     return X_train_limpio,X_test,y_train_limpio,y_test
